@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEO Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="authContainer">
+    <div class="authBox">
+        <h2>CEO Panel Login</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <p onclick="toggleAuth()">Don't have account? Signup</p>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>CEO Panel</h2>
+        <ul>
+            <li onclick="showSection('home')">🏠 Dashboard</li>
+            <li onclick="showSection('clients')">💼 Clients</li>
+            <li onclick="showSection('employees')">👨‍💼 Employees</li>
+            <li onclick="showSection('finance')">💰 Finance</li>
+            <li onclick="logout()">🚪 Logout</li>
+        </ul>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- HOME -->
+        <div id="home" class="section">
+            <h1>Business Overview</h1>
+            <div class="cards">
+                <div class="card">Revenue: ₹<span id="revenue">0</span></div>
+                <div class="card">Clients: <span id="clientCount">0</span></div>
+                <div class="card">Employees: <span id="employeeCount">0</span></div>
+            </div>
+        </div>
+
+        <!-- CLIENTS -->
+        <div id="clients" class="section hidden">
+            <h1>Clients</h1>
+            <input id="clientName" placeholder="Client Name">
+            <button onclick="addClient()">Add</button>
+            <ul id="clientList"></ul>
+        </div>
+
+        <!-- EMPLOYEES -->
+        <div id="employees" class="section hidden">
+            <h1>Employees</h1>
+            <input id="employeeName" placeholder="Employee Name">
+            <button onclick="addEmployee()">Add</button>
+            <ul id="employeeList"></ul>
+        </div>
+
+        <!-- FINANCE -->
+        <div id="finance" class="section hidden">
+            <h1>Finance</h1>
+            <input id="amount" placeholder="Enter Amount">
+            <button onclick="addRevenue()">Add Revenue</button>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
